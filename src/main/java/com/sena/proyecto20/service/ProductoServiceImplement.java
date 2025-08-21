@@ -4,6 +4,7 @@ package com.sena.proyecto20.service;
 import java.util.List;
 import java.util.Optional;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.sena.proyecto20.model.Producto;
@@ -11,7 +12,7 @@ import com.sena.proyecto20.repository.IProductoRepository;
 
 @Service
 public class ProductoServiceImplement implements IProductoService{
-	
+	@Autowired
 	private IProductoRepository productoRepository;
 
 	@Override
