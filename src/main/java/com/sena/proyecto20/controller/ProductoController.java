@@ -1,11 +1,14 @@
 package com.sena.proyecto20.controller;
 
+import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
@@ -24,18 +27,20 @@ public class ProductoController {
 	private IProductoService productoservice;
 
 	// Method tables
+	// metodo listar tablas
 	@GetMapping("")
 	public String show(Model model) {
 		model.addAttribute("productos", productoservice.findAll());
 		return "productos/show";
 	}
 
+	// metodo de redireccionamiento
 	@GetMapping("/create")
 	public String create() {
 		return "productos/create";
 	}
 
-	//
+	// metodo de creacion de productos
 	@PostMapping
 	public String save(Producto producto) {
 		LOGGER.info("Este es el objeto del producto a guardar en la DB{}", producto);
@@ -45,4 +50,34 @@ public class ProductoController {
 		return "redirect:/productos";
 	}
 
+	// metodo para el formulario de edifcion de productos
+	@GetMapping("/edit{id}")
+	public String edit(@PathVariable Integer id, Model model) {
+		Producto p = new Producto();
+		// nos retorna la busqueda de un objeto de tipo op con el id
+		Optional<Producto> op = productoservice.get(id);
+		p = op.get();
+		LOGGER.warn("Busqueda de producto por id{}", p);
+		model.addAttribute("producto", p);
+		return "productos/edit";
+	}
+
+	// metodo de actualizacion de data
+	@PostMapping("/update")
+	public String update(Producto producto) {
+		LOGGER.info("Este es el objeto del producto a actualizar en la DB{}", producto);
+		Usuario u = new Usuario(1, "", "", null, null, null, null, null, null);
+		producto.setUsuario(u);
+		productoservice.update(producto);
+		return "redirect:/productos";
+
+	}
+
+	// metodo para eliminar con id un producto
+	@GetMapping("/delete/{id}")
+	public String delete(@PathVariable Integer id) {
+		productoservice.delete(id);
+		return "redirect:/productos";
+
+	}
 }
